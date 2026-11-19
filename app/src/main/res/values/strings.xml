@@ -2,4 +2,12 @@
 <resources>
     <string name="app_name">All Year</string>
     <string name="widget_description">Current month at a glance</string>
+    <string name="widget_month_label">Month Calendar</string>
+    <string name="widget_month_desc">Current month calendar grid</string>
+    <string name="widget_today_label">Today</string>
+    <string name="widget_today_desc">Today\'s date and schedule</string>
+    <string name="widget_agenda_label">Upcoming Events</string>
+    <string name="widget_agenda_desc">Events for the next 7 days</string>
+    <string name="widget_two_months_label">Two Months</string>
+    <string name="widget_two_months_desc">Current and next month side by side</string>
 </resources>
