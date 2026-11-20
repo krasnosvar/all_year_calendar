@@ -95,7 +95,7 @@ echo "sdk.dir=/path/to/Android/Sdk" > local.properties
 
 ---
 
-## 🇷🇺 Русская версия
+## Русская версия
 
 ### О проекте
 
