@@ -1,0 +1,19 @@
+All Year Calendar brings a clean full-year calendar overview to any
+Android device. See all 12 months at a glance, drill down into any
+month or day, schedule events, and get exact local reminders.
+
+Key features:
+- Full-year overview - browse all 12 months on one screen with today
+  highlighted and days with scheduled items clearly marked.
+- Month and day planner - tap any month for a larger grid, then open a
+  day to schedule events with 5-minute precision and notes.
+- Exact reminders - reliable notifications via AlarmManager with
+  selectable lead times, restored automatically after device reboot.
+- Home-screen widgets - four customizable widgets: Month Calendar,
+  Today, Two Months, and Upcoming Events.
+- Device calendar sync - optional synchronization with calendars
+  configured on your device (such as CalDAV or local accounts).
+- Flexible appearance - system, light, and dark themes, eight accent
+  colors, Monday or Sunday week start, and optional weekday labels.
+- Privacy first - free and open-source software (GPL-3.0) with all data
+  stored locally on your device, zero ads, and zero trackers.

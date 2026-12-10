@@ -1,84 +1,64 @@
-# Support & Donations
+# Support Den Kras / Поддержать проекты
 
-All Year Calendar (`foss` edition) is 100% free, open source, and
-has every feature unlocked with zero ads or trackers. If this app
-saves you time every day, please consider supporting its ongoing
-development and maintenance.
+Independent open-source software, DevOps engineering notes, and honest
+tech reviews - built with zero ads and zero user tracking.
 
-## Monthly Subscription Tiers
-
-Every tier is completely optional and helps keep the project active:
-
-- **Coffee Supporter ($2/month)** - Helps cover developer tools and
-  keeps the app updated for new Android versions.
-- **Year Planner ($5/month)** - Supports new features, widget
-  improvements, and bug fixes.
-- **Project Sponsor ($15/month)** - Major boost for long-term
-  maintenance and priority review of feature requests.
-
-## Platforms & One-Time Donations
-
-- **GitHub Sponsors:** [Sponsor on GitHub][gh-sponsors]
-- **Patreon:** [Support on Patreon][patreon]
-- **Boosty (RU / International):** [Support on Boosty][boosty]
-- **Ko-fi:** [Buy a coffee on Ko-fi][kofi]
-- **Buy Me a Coffee:** [Buy Me a Coffee][bmac]
-- **Liberapay:** [Donate via Liberapay][liberapay]
-- **PayPal:** [Send via PayPal][paypal]
-
-## Crypto Wallets
-
-- **BTC:** `YOUR_BTC_ADDRESS`
-- **TON:** `YOUR_TON_ADDRESS`
-- **USDT (TRC-20):** `YOUR_USDT_TRC20_ADDRESS`
-- **USDT (TON):** `YOUR_USDT_TON_ADDRESS`
-
-Thank you for using All Year Calendar!
+Независимые open-source приложения, инженерные заметки про DevOps и
+честные обзоры техники - без рекламы и слежки за пользователями.
 
 ---
 
-## 🇷🇺 Русская версия
+## Dashboard / Сводная таблица площадок
 
-Версия All Year Calendar (`foss`) полностью бесплатна, открыта и
-включает все функции без рекламы и трекеров. Если приложение
-оказалось полезным и экономит вам время, вы можете поддержать его
-разработку и сопровождение.
+| Platform | Region & Currency | Format | Link |
+| :--- | :--- | :--- | :--- |
+| **Ko-fi** | Global (`USD`, cards) | Tips (0% fee) | [denkras][u-kofi] |
+| **Patreon** | Global (`USD`, cards) | Monthly tiers | [denkras][u-pat] |
+| **Liberapay** | Global / F-Droid | Recurring (0%) | [denkras][u-lib] |
+| **Boosty** | RU & CIS (`RUB`) | Tips & monthly | [krasnosvar][u-bst] |
+| **Tribute** | RU & Global | Telegram / Web | [App][u-trb] / [Web][u-trw] |
+| **Crypto** | Worldwide (Direct) | Self-custody | See below / Ниже |
 
-## Уровни ежемесячной подписки
+---
 
-Любой уровень поддержки полностью добровольный и помогает развитию
-проекта:
+## Support / Поддержать
 
-- **На кофе ($2/мес)** - помогает оплачивать инструменты разработки
-  и поддерживать совместимость с новыми версиями Android.
-- **Планировщик ($5/мес)** - поддержка новых функций, улучшения
-  виджета и исправления ошибок.
-- **Спонсор проекта ($15/мес)** - существенный вклад в долгосрочную
-  поддержку и приоритетное рассмотрение идей.
+[![Ko-fi][b-kofi]][u-kofi]
+[![Patreon][b-pat]][u-pat]
+[![Liberapay][b-lib]][u-lib]
+[![Boosty][b-bst]][u-bst]
+[![Telegram Tribute][b-trb]][u-trb]
 
-## Платформы и разовые донаты
+- **International (Cards / PayPal):**
+  [Ko-fi][u-kofi] - [Patreon][u-pat] - [Liberapay][u-lib]
+- **Карты РФ и СНГ / Telegram:**
+  [Boosty][u-bst] - [Tribute (Telegram)][u-trb] - [Tribute (Web)][u-trw]
 
-- **GitHub Sponsors:** [Поддержать на GitHub][gh-sponsors]
-- **Patreon:** [Поддержать на Patreon][patreon]
-- **Boosty (РФ и мир):** [Поддержать на Boosty][boosty]
-- **Ko-fi:** [Угостить кофе на Ko-fi][kofi]
-- **Buy Me a Coffee:** [Buy Me a Coffee][bmac]
-- **Liberapay:** [Поддержать через Liberapay][liberapay]
-- **PayPal:** [Отправить через PayPal][paypal]
+> **Note / Примечание:** All open-source apps are completely free with
+> no ads or tracking. Donations are voluntary contributions supporting
+> server infrastructure, testing hardware, and development time.
+>
+> Все open-source приложения полностью бесплатны и не содержат рекламы
+> или трекеров. Донаты являются добровольной поддержкой инфраструктуры,
+> тестовых устройств и времени на разработку.
 
-## Криптокошельки
+---
 
-- **BTC:** `YOUR_BTC_ADDRESS`
-- **TON:** `YOUR_TON_ADDRESS`
-- **USDT (TRC-20):** `YOUR_USDT_TRC20_ADDRESS`
-- **USDT (TON):** `YOUR_USDT_TON_ADDRESS`
+## Crypto / Криптовалюты (Self-Custody)
 
-Спасибо за использование All Year Calendar!
+- **USDT / USDC / ETH** (`Ethereum ERC-20`, `Arbitrum`, `Base`):
+  `0x7e006E233bA7717488811b9181c5Efd2A11c543b`
+- **Bitcoin (`BTC`)** (`Bitcoin Native SegWit / Bech32`):
+  `bc1qmkdfpv8pc3wq3skl27kzfvldcgv9k2jvegrkwn`
 
-[gh-sponsors]: https://github.com/sponsors/YOUR_GITHUB_USERNAME
-[patreon]: https://patreon.com/YOUR_PATREON
-[boosty]: https://boosty.to/YOUR_BOOSTY
-[kofi]: https://ko-fi.com/YOUR_KOFI
-[bmac]: https://buymeacoffee.com/YOUR_BMAC
-[liberapay]: https://liberapay.com/YOUR_LIBERAPAY
-[paypal]: https://paypal.me/YOUR_PAYPAL
+[b-kofi]: https://img.shields.io/badge/Ko--fi-denkras-00E5FF?logo=ko-fi
+[b-pat]: https://img.shields.io/badge/Patreon-denkras-FF2E93?logo=patreon
+[b-lib]: https://img.shields.io/badge/Liberapay-denkras-FFB800?logo=liberapay
+[b-bst]: https://img.shields.io/badge/Boosty-krasnosvar-FF2E93?logo=boosty
+[b-trb]: https://img.shields.io/badge/Tribute-Telegram-00E5FF?logo=telegram
+[u-kofi]: https://ko-fi.com/denkras
+[u-pat]: https://patreon.com/denkras
+[u-lib]: https://liberapay.com/denkras
+[u-bst]: https://boosty.to/krasnosvar
+[u-trb]: https://t.me/tribute/app?startapp=dW5Q
+[u-trw]: https://web.tribute.tg/d/W5Q

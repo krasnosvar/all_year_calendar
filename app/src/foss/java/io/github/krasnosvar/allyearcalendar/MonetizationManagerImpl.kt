@@ -27,38 +27,38 @@ class MonetizationManagerImpl(
 
     override val externalDonationLinks: List<DonationLink> = listOf(
         DonationLink(
-            title = "GitHub Sponsors",
-            subtitle = "Monthly or one-time sponsorship",
-            url = "https://github.com/sponsors/krasnosvar",
+            title = "Ko-fi",
+            subtitle = "One-time tips (USD, cards / PayPal, 0% fee)",
+            url = "https://ko-fi.com/denkras",
         ),
         DonationLink(
             title = "Patreon",
-            subtitle = "Support ongoing development",
-            url = "https://www.patreon.com/krasnosvar",
-        ),
-        DonationLink(
-            title = "Boosty",
-            subtitle = "Support via Boosty",
-            url = "https://boosty.to/krasnosvar",
-        ),
-        DonationLink(
-            title = "Ko-fi",
-            subtitle = "Buy me a coffee",
-            url = "https://ko-fi.com/krasnosvar",
+            subtitle = "Monthly membership tiers (USD)",
+            url = "https://patreon.com/denkras",
         ),
         DonationLink(
             title = "Liberapay",
-            subtitle = "Recurring open-source donations",
-            url = "https://liberapay.com/krasnosvar",
+            subtitle = "Recurring open-source donations (0% fee)",
+            url = "https://liberapay.com/denkras",
         ),
         DonationLink(
-            title = "PayPal",
-            subtitle = "Direct PayPal donation",
-            url = "https://www.paypal.com/donate",
+            title = "Boosty",
+            subtitle = "RU & CIS cards (one-time & monthly)",
+            url = "https://boosty.to/krasnosvar",
         ),
         DonationLink(
-            title = "Crypto / DONATE.md",
-            subtitle = "BTC, ETH, XMR and other wallets",
+            title = "Tribute (Telegram)",
+            subtitle = "Telegram Mini App (RUB / Crypto)",
+            url = "https://t.me/tribute/app?startapp=dW5Q",
+        ),
+        DonationLink(
+            title = "Tribute (Web)",
+            subtitle = "Web donation page (RUB / Crypto)",
+            url = "https://web.tribute.tg/d/W5Q",
+        ),
+        DonationLink(
+            title = "Crypto (USDT / ETH / BTC)",
+            subtitle = "Self-custody wallet addresses in DONATE.md",
             url = "https://github.com/krasnosvar/all_year_calendar/" +
                 "blob/main/DONATE.md",
         ),

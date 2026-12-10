@@ -1,0 +1,5 @@
+- Improved layout and typography for all four home-screen widgets
+  (Month Calendar, Today, Two Months, and Upcoming Events).
+- Added dedicated widget previews, titles, and descriptions in the
+  Android widget picker.
+- Added theme mode and accent color support across widgets.

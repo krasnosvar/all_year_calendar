@@ -14,8 +14,8 @@ Ulefone, Pixel, and all other Android devices.
   and optional reminders.
 - **Reminders** - exact notifications via `AlarmManager`, rescheduled
   automatically after device reboot.
-- **Home-screen widget** - compact widget showing the current month
-  with today circled and dotted event days.
+- **Home-screen widgets** - Month Calendar, Today, Two Months, and
+  Upcoming Events widgets with theme and accent color support.
 - **Settings** - choose Monday or Sunday as the first day of the week,
   toggle weekday header labels, pick theme mode, accent colors, and
   sync with device calendars.
@@ -47,11 +47,11 @@ Ulefone, Pixel, and all other Android devices.
 ## Download
 
 [![Google Play][badge-play]][url-play]
-[![F-Droid][badge-fdroid]][url-fdroid]
+[![F-Droid][badge-fdroid]][u-fdr]
 [![GitHub Releases][badge-gh]][url-gh]
 
 - [Google Play][url-play] (Coming Soon)
-- [F-Droid][url-fdroid] (Coming Soon)
+- [F-Droid][u-fdr] (Coming Soon)
 - [GitHub Releases APK][url-gh]
 
 ## Flavors (`play` vs `foss`)
@@ -66,13 +66,24 @@ This project builds two product flavors:
 
 ## Support & Donations
 
-If you enjoy All Year Calendar and want to support future updates,
-any contribution is warmly appreciated!
+If you find this project useful, you can support independent
+open-source development:
 
-- [Patreon][patreon] | [Boosty][boosty] | [Ko-fi][kofi]
-- [Buy Me a Coffee][bmac] | [Liberapay][liberapay] | [PayPal][paypal]
-- Crypto (USDT / TON / BTC) and subscription tiers: see
-  [DONATE.md](DONATE.md).
+[![Ko-fi][b-kofi]][u-kofi]
+[![Patreon][b-pat]][u-pat]
+[![Liberapay][b-lib]][u-lib]
+[![Boosty][b-bst]][u-bst]
+[![Telegram Tribute][b-trb]][u-trb]
+
+- **International:**
+  [Ko-fi][u-kofi] - [Patreon][u-pat] - [Liberapay][u-lib]
+- **RU & Telegram:**
+  [Boosty][u-bst] - [Tribute (Telegram)][u-trb] - [Tribute (Web)][u-trw]
+- **Crypto (USDT ERC-20 / ETH):**
+  `0x7e006E233bA7717488811b9181c5Efd2A11c543b`
+- **Crypto (BTC Native SegWit):**
+  `bc1qmkdfpv8pc3wq3skl27kzfvldcgv9k2jvegrkwn`
+- Full details and all platforms: [DONATE.md](DONATE.md).
 
 ## Build Instructions
 
@@ -112,8 +123,8 @@ Ulefone, Pixel и любых других устройств Android.
 - **План дня** - 24-часовая лента с шагом 5 минут и напоминаниями.
 - **Напоминания** - точные уведомления через `AlarmManager` с
   автоматическим восстановлением после перезагрузки.
-- **Виджет рабочего стола** - отображает текущий месяц с отметками
-  сегодняшнего дня и запланированных событий.
+- **Виджеты рабочего стола** - месяц, сегодня, два месяца и список
+  ближайших событий с поддержкой тем и цвета акцента.
 - **Настройки** - выбор начала недели (понедельник или воскресенье),
   подписей дней недели, темы, цвета акцента и синхронизации с
   календарями устройства.
@@ -145,11 +156,11 @@ Ulefone, Pixel и любых других устройств Android.
 ### Скачать
 
 [![Google Play][badge-play]][url-play]
-[![F-Droid][badge-fdroid]][url-fdroid]
+[![F-Droid][badge-fdroid]][u-fdr]
 [![GitHub Releases][badge-gh]][url-gh]
 
 - [Google Play][url-play] (скоро)
-- [F-Droid][url-fdroid] (скоро)
+- [F-Droid][u-fdr] (скоро)
 - [GitHub Releases APK][url-gh]
 
 ### Варианты сборки (`play` и `foss`)
@@ -164,13 +175,24 @@ Ulefone, Pixel и любых других устройств Android.
 
 ### Поддержка и донаты
 
-Если приложение вам нравится и помогает в планировании, вы можете
-добровольно поддержать автора и развитие проекта:
+Если проект оказался полезным, вы можете добровольно поддержать
+независимую open-source разработку:
 
-- [Patreon][patreon] | [Boosty][boosty] | [Ko-fi][kofi]
-- [Buy Me a Coffee][bmac] | [Liberapay][liberapay] | [PayPal][paypal]
-- Криптовалюта (USDT / TON / BTC) и уровни подписки: подробнее в
-  [DONATE.md](DONATE.md).
+[![Ko-fi][b-kofi]][u-kofi]
+[![Patreon][b-pat]][u-pat]
+[![Liberapay][b-lib]][u-lib]
+[![Boosty][b-bst]][u-bst]
+[![Telegram Tribute][b-trb]][u-trb]
+
+- **Международные карты и PayPal:**
+  [Ko-fi][u-kofi] - [Patreon][u-pat] - [Liberapay][u-lib]
+- **Карты РФ, СНГ и Telegram:**
+  [Boosty][u-bst] - [Tribute (Telegram)][u-trb] - [Tribute (Web)][u-trw]
+- **Криптовалюта (USDT ERC-20 / ETH):**
+  `0x7e006E233bA7717488811b9181c5Efd2A11c543b`
+- **Криптовалюта (BTC Native SegWit):**
+  `bc1qmkdfpv8pc3wq3skl27kzfvldcgv9k2jvegrkwn`
+- Все площадки и реквизиты: [DONATE.md](DONATE.md).
 
 ### Инструкция по сборке
 
@@ -194,12 +216,17 @@ echo "sdk.dir=/path/to/Android/Sdk" > local.properties
 [badge-play]: https://img.shields.io/badge/Google_Play-Coming_Soon-green
 [badge-fdroid]: https://img.shields.io/badge/F--Droid-Coming_Soon-blue
 [badge-gh]: https://img.shields.io/badge/GitHub-Releases_APK-black
-[url-play]: https://play.google.com/store/apps/details?id=YOUR_APP_ID
-[url-fdroid]: https://f-droid.org/packages/YOUR_APP_ID/
-[url-gh]: https://github.com/YOUR_USER/all_year_calendar/releases
-[patreon]: https://patreon.com/YOUR_PATREON
-[boosty]: https://boosty.to/YOUR_BOOSTY
-[kofi]: https://ko-fi.com/YOUR_KOFI
-[bmac]: https://buymeacoffee.com/YOUR_BMAC
-[liberapay]: https://liberapay.com/YOUR_LIBERAPAY
-[paypal]: https://paypal.me/YOUR_PAYPAL
+[url-play]: https://github.com/krasnosvar/all_year_calendar/releases
+[u-fdr]: https://f-droid.org/packages/io.github.krasnosvar.allyearcalendar.foss
+[url-gh]: https://github.com/krasnosvar/all_year_calendar/releases
+[b-kofi]: https://img.shields.io/badge/Ko--fi-denkras-00E5FF?logo=ko-fi
+[b-pat]: https://img.shields.io/badge/Patreon-denkras-FF2E93?logo=patreon
+[b-lib]: https://img.shields.io/badge/Liberapay-denkras-FFB800?logo=liberapay
+[b-bst]: https://img.shields.io/badge/Boosty-krasnosvar-FF2E93?logo=boosty
+[b-trb]: https://img.shields.io/badge/Tribute-Telegram-00E5FF?logo=telegram
+[u-kofi]: https://ko-fi.com/denkras
+[u-pat]: https://patreon.com/denkras
+[u-lib]: https://liberapay.com/denkras
+[u-bst]: https://boosty.to/krasnosvar
+[u-trb]: https://t.me/tribute/app?startapp=dW5Q
+[u-trw]: https://web.tribute.tg/d/W5Q

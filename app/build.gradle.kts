@@ -30,10 +30,10 @@ android {
     buildTypes {
         release {
             val releaseSign = signingConfigs.getByName("release")
-            signingConfig = if (releaseSign.storeFile != null) {
-                releaseSign
-            } else {
-                signingConfigs.getByName("debug")
+            if (releaseSign.storeFile != null) {
+                signingConfig = releaseSign
+            } else if (System.getenv("GITHUB_ACTIONS") == "true") {
+                signingConfig = signingConfigs.getByName("debug")
             }
             isMinifyEnabled = false
             proguardFiles(
