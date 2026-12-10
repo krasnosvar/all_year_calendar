@@ -1,0 +1,2 @@
+- Added GPL-3.0 open-source license and F-Droid store metadata.
+- Updated project support links in Settings.
