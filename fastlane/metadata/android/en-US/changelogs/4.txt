@@ -1,0 +1,2 @@
+- Verified Gradle Wrapper 9.6.1 integrity with SHA-256 checksum.
+- Added Fastlane app icon, screenshots, and Privacy Policy document.
