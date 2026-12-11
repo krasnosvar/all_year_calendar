@@ -28,15 +28,6 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
-      - name: Decode release keystore (if configured in Secrets)
-        env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-        run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
-            echo "KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
-          fi
-
       - name: Check foss has no billingclient
         run: |
           ./gradlew :app:dependencies \
@@ -47,8 +38,9 @@ jobs:
             exit 1
           fi
 
-      - name: Build signed FOSS release APK
+      - name: Build and sign FOSS release APK
         env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
@@ -56,8 +48,44 @@ jobs:
           ./gradlew assembleFossRelease
           mkdir -p dist
           TAG_NAME="${GITHUB_REF_NAME:-latest}"
-          cp app/build/outputs/apk/foss/release/*.apk \
-            "dist/all-year-calendar-foss-${TAG_NAME}.apk"
+          BT_DIR="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
+          RAW_APK="$(ls app/build/outputs/apk/foss/release/*.apk | head -n 1)"
+          ALIGNED_APK="$RUNNER_TEMP/aligned.apk"
+          SIGNED_APK="dist/all-year-calendar-foss-${TAG_NAME}.apk"
+
+          "$BT_DIR/zipalign" -p -f 4 "$RAW_APK" "$ALIGNED_APK"
+
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            KS_FILE="$RUNNER_TEMP/release.jks"
+            echo "$KEYSTORE_BASE64" | base64 --decode > "$KS_FILE"
+            "$BT_DIR/apksigner" sign \
+              --ks "$KS_FILE" \
+              --ks-pass env:KEYSTORE_PASSWORD \
+              --ks-key-alias "$KEY_ALIAS" \
+              --key-pass env:KEY_PASSWORD \
+              --out "$SIGNED_APK" \
+              "$ALIGNED_APK"
+          else
+            KS_FILE="$RUNNER_TEMP/ci-debug.jks"
+            keytool -genkeypair -v \
+              -keystore "$KS_FILE" \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+            "$BT_DIR/apksigner" sign \
+              --ks "$KS_FILE" \
+              --ks-pass pass:android \
+              --ks-key-alias androiddebugkey \
+              --key-pass pass:android \
+              --out "$SIGNED_APK" \
+              "$ALIGNED_APK"
+          fi
+
+          "$BT_DIR/apksigner" verify "$SIGNED_APK"
 
       - name: Upload FOSS APK artifact
         uses: actions/upload-artifact@v4

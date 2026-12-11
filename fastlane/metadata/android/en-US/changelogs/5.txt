@@ -1,0 +1,1 @@
+- Removed Gradle signingConfig block for clean F-Droid server builds.

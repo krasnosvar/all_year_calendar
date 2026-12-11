@@ -11,30 +11,12 @@ android {
         applicationId = "io.github.krasnosvar.allyearcalendar"
         minSdk = 24
         targetSdk = 37
-        versionCode = 4
-        versionName = "1.0.3"
-    }
-
-    signingConfigs {
-        create("release") {
-            val ksPath = System.getenv("KEYSTORE_FILE")
-            if (!ksPath.isNullOrBlank() && file(ksPath).exists()) {
-                storeFile = file(ksPath)
-                storePassword = System.getenv("KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("KEY_ALIAS")
-                keyPassword = System.getenv("KEY_PASSWORD")
-            }
-        }
+        versionCode = 5
+        versionName = "1.0.4"
     }
 
     buildTypes {
         release {
-            val releaseSign = signingConfigs.getByName("release")
-            if (releaseSign.storeFile != null) {
-                signingConfig = releaseSign
-            } else if (System.getenv("GITHUB_ACTIONS") == "true") {
-                signingConfig = signingConfigs.getByName("debug")
-            }
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
