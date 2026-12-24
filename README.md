@@ -58,11 +58,12 @@ Ulefone, Pixel, and all other Android devices.
 
 This project builds two product flavors:
 
-- **`play`** - Google Play edition. Freemium model with an optional Pro
-  in-app purchase to unlock Pro features and support development.
+- **`play`** - Google Play edition. 100% free with all features
+  unlocked, no billing libraries, and no external donation links in
+  order to comply with Google Play payment policy.
 - **`foss`** - Free and Open Source edition for F-Droid and GitHub
-  Releases. 100% free with all features unlocked and zero proprietary
-  billing libraries or trackers.
+  Releases. 100% free with all features unlocked, zero proprietary
+  libraries or trackers, and voluntary external donation links.
 
 ## Support & Donations
 
@@ -86,6 +87,16 @@ open-source development:
 - Full details and all platforms: [DONATE.md](DONATE.md).
 
 ## Build Instructions
+
+### Cloud Build (GitHub Actions)
+
+Pushing a version tag (`v*`, e.g. `v1.0.5`) automatically builds and
+signs both `foss` APK and `play` AAB in GitHub Actions:
+
+- Signed FOSS `.apk` is published to GitHub Releases and Artifacts.
+- Signed Google Play `.aab` is uploaded to GitHub Actions Artifacts.
+
+### Local Build
 
 Requirements: JDK 21, Android SDK (API 24+ target devices), and
 `local.properties` pointing to your SDK:
@@ -167,11 +178,13 @@ Ulefone, Pixel и любых других устройств Android.
 
 Проект собирается в двух вариантах (flavors):
 
-- **`play`** - версия для Google Play. Модель freemium с опциональной
-  встроенной покупкой Pro для поддержки разработки.
+- **`play`** - версия для Google Play. Все функции доступны бесплатно,
+  без библиотек биллинга и без внешних ссылок на донаты внутри
+  приложения в соответствии с правилами Google Play.
 - **`foss`** - полностью бесплатная версия с открытым исходным кодом
   для F-Droid и GitHub Releases. Все функции разблокированы, без
-  проприетарных библиотек биллинга и трекеров.
+  проприетарных библиотек и трекеров, с добровольными ссылками на
+  поддержку проекта.
 
 ### Поддержка и донаты
 
@@ -195,6 +208,16 @@ Ulefone, Pixel и любых других устройств Android.
 - Все площадки и реквизиты: [DONATE.md](DONATE.md).
 
 ### Инструкция по сборке
+
+#### Облачная сборка (GitHub Actions)
+
+При пуше тега версии (`v*`, например `v1.0.5`) GitHub Actions
+автоматически собирает и подписывает оба варианта в облаке:
+
+- Подписанный FOSS `.apk` публикуется в GitHub Releases и Artifacts.
+- Подписанный бандл `.aab` для Google Play выкладывается в Artifacts.
+
+#### Локальная сборка
 
 Требуются JDK 21, Android SDK (устройства с Android 7.0 / API 24+) и
 файл `local.properties` с путём к SDK:

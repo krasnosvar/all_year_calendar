@@ -1,6 +1,6 @@
 # Privacy Policy / Политика конфиденциальности
 
-**Last updated:** December 11, 2026
+**Last updated:** December 24, 2026
 
 ## English Version
 
@@ -31,12 +31,11 @@ features you choose to use:
   to deliver scheduled event reminders on time and restore scheduled
   alarms after a device reboot.
 
-### 3. Payments (Google Play Edition Only)
+### 3. Payments
 
-In the Google Play edition, optional Pro unlock purchases are processed
-directly by Google Play Billing. We do not receive or store your
-payment card or billing details. The FOSS edition (F-Droid and GitHub
-Releases) contains no billing libraries or network permissions.
+Both the Google Play edition and the FOSS edition (F-Droid and GitHub
+Releases) are completely free, with all features unlocked and no
+in-app purchases, payment SDKs, or network permissions.
 
 ### 4. Data Deletion
 
@@ -53,7 +52,7 @@ at: https://github.com/krasnosvar/all_year_calendar/issues
 
 ## Русская версия
 
-**Дата обновления:** 11 декабря 2026 г.
+**Дата обновления:** 24 декабря 2026 г.
 
 Приложение **All Year Calendar** (`io.github.krasnosvar.allyearcalendar`
 и `io.github.krasnosvar.allyearcalendar.foss`) уважает вашу приватность
@@ -83,12 +82,11 @@ at: https://github.com/krasnosvar/all_year_calendar/issues
   показа точных напоминаний о событиях и восстановления расписания
   уведомлений после перезагрузки телефона.
 
-### 3. Платежи (только для версии из Google Play)
+### 3. Платежи
 
-В версии для Google Play опциональная покупка обрабатывается напрямую
-платежной системой Google Play Billing. Разработчик не получает и не
-хранит ваши платежные реквизиты. В FOSS-версии (F-Droid и GitHub
-Releases) платежные библиотеки и доступ к сети полностью отсутствуют.
+И версия для Google Play, и FOSS-версия (F-Droid и GitHub Releases)
+полностью бесплатны: все функции разблокированы, встроенные покупки,
+платежные SDK и доступ к сети отсутствуют.
 
 ### 4. Удаление данных
 
