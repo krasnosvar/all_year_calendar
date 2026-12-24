@@ -72,19 +72,14 @@ open-source development:
 
 [![Ko-fi][b-kofi]][u-kofi]
 [![Patreon][b-pat]][u-pat]
-[![Liberapay][b-lib]][u-lib]
 [![Boosty][b-bst]][u-bst]
-[![Telegram Tribute][b-trb]][u-trb]
 
-- **International:**
-  [Ko-fi][u-kofi] - [Patreon][u-pat] - [Liberapay][u-lib]
-- **RU & Telegram:**
-  [Boosty][u-bst] - [Tribute (Telegram)][u-trb] - [Tribute (Web)][u-trw]
-- **Crypto (USDT ERC-20 / ETH):**
-  `0x7e006E233bA7717488811b9181c5Efd2A11c543b`
-- **Crypto (BTC Native SegWit):**
-  `bc1qmkdfpv8pc3wq3skl27kzfvldcgv9k2jvegrkwn`
-- Full details and all platforms: [DONATE.md](DONATE.md).
+- **International (`USD / EUR`, Cards & PayPal):**
+  [Ko-fi (one-time tips)][u-kofi] - [Patreon (monthly)][u-pat]
+- **RU & CIS (`RUB`):**
+  [Boosty][u-bst]
+- **More options & Crypto (`BTC`, `USDT / ETH`, `Tribute`, `Liberapay`):**
+  [DONATE.md](DONATE.md)
 
 ## Build Instructions
 
@@ -193,19 +188,14 @@ Ulefone, Pixel и любых других устройств Android.
 
 [![Ko-fi][b-kofi]][u-kofi]
 [![Patreon][b-pat]][u-pat]
-[![Liberapay][b-lib]][u-lib]
 [![Boosty][b-bst]][u-bst]
-[![Telegram Tribute][b-trb]][u-trb]
 
-- **Международные карты и PayPal:**
-  [Ko-fi][u-kofi] - [Patreon][u-pat] - [Liberapay][u-lib]
-- **Карты РФ, СНГ и Telegram:**
-  [Boosty][u-bst] - [Tribute (Telegram)][u-trb] - [Tribute (Web)][u-trw]
-- **Криптовалюта (USDT ERC-20 / ETH):**
-  `0x7e006E233bA7717488811b9181c5Efd2A11c543b`
-- **Криптовалюта (BTC Native SegWit):**
-  `bc1qmkdfpv8pc3wq3skl27kzfvldcgv9k2jvegrkwn`
-- Все площадки и реквизиты: [DONATE.md](DONATE.md).
+- **Международные карты и PayPal (`USD / EUR`):**
+  [Ko-fi (разово)][u-kofi] - [Patreon (подписка)][u-pat]
+- **Карты РФ и СНГ (`RUB`):**
+  [Boosty (разово и подписка)][u-bst]
+- **Другие способы и крипта (`BTC`, `USDT / ETH`, `Tribute`, `Liberapay`):**
+  [DONATE.md](DONATE.md)
 
 ### Инструкция по сборке
 
@@ -244,12 +234,7 @@ echo "sdk.dir=/path/to/Android/Sdk" > local.properties
 [url-gh]: https://github.com/krasnosvar/all_year_calendar/releases
 [b-kofi]: https://img.shields.io/badge/Ko--fi-denkras-00E5FF?logo=ko-fi
 [b-pat]: https://img.shields.io/badge/Patreon-denkras-FF2E93?logo=patreon
-[b-lib]: https://img.shields.io/badge/Liberapay-denkras-FFB800?logo=liberapay
 [b-bst]: https://img.shields.io/badge/Boosty-krasnosvar-FF2E93?logo=boosty
-[b-trb]: https://img.shields.io/badge/Tribute-Telegram-00E5FF?logo=telegram
 [u-kofi]: https://ko-fi.com/denkras
 [u-pat]: https://patreon.com/denkras
-[u-lib]: https://liberapay.com/denkras
 [u-bst]: https://boosty.to/krasnosvar
-[u-trb]: https://t.me/tribute/app?startapp=dW5Q
-[u-trw]: https://web.tribute.tg/d/W5Q
