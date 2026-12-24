@@ -11,8 +11,8 @@ android {
         applicationId = "io.github.krasnosvar.allyearcalendar"
         minSdk = 24
         targetSdk = 37
-        versionCode = 5
-        versionName = "1.0.4"
+        versionCode = 6
+        versionName = "1.0.5"
     }
 
     buildTypes {
@@ -77,7 +77,4 @@ dependencies {
     // Widgets (Jetpack Glance, Apache-2.0)
     implementation("androidx.glance:glance-appwidget:1.1.1")
     implementation("androidx.glance:glance-material3:1.1.1")
-
-    // Play Store in-app billing (play flavor only)
-    "playImplementation"("com.android.billingclient:billing-ktx:7.1.1")
 }

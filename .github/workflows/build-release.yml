@@ -1,10 +1,19 @@
-name: Build FOSS Release
+name: Build Android (FOSS APK & Play AAB)
 
 on:
   push:
+    branches:
+      - main
     tags:
       - "v*"
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
 permissions:
   contents: write
@@ -38,64 +47,87 @@ jobs:
             exit 1
           fi
 
-      - name: Build and sign FOSS release APK
+      - name: Build and sign FOSS APK and Play AAB
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          ./gradlew assembleFossRelease
-          mkdir -p dist
-          TAG_NAME="${GITHUB_REF_NAME:-latest}"
-          BT_DIR="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
-          RAW_APK="$(ls app/build/outputs/apk/foss/release/*.apk | head -n 1)"
-          ALIGNED_APK="$RUNNER_TEMP/aligned.apk"
-          SIGNED_APK="dist/all-year-calendar-foss-${TAG_NAME}.apk"
-
-          "$BT_DIR/zipalign" -p -f 4 "$RAW_APK" "$ALIGNED_APK"
+          ./gradlew assembleFossRelease bundlePlayRelease
+          mkdir -p dist/foss dist/play
+          LABEL="${GITHUB_REF_NAME:-latest}"
+          BT_DIR="$(ls -d "$ANDROID_HOME"/build-tools/* \
+            | sort -V | tail -n 1)"
 
           if [ -n "$KEYSTORE_BASE64" ]; then
             KS_FILE="$RUNNER_TEMP/release.jks"
-            echo "$KEYSTORE_BASE64" | base64 --decode > "$KS_FILE"
-            "$BT_DIR/apksigner" sign \
-              --ks "$KS_FILE" \
-              --ks-pass env:KEYSTORE_PASSWORD \
-              --ks-key-alias "$KEY_ALIAS" \
-              --key-pass env:KEY_PASSWORD \
-              --out "$SIGNED_APK" \
-              "$ALIGNED_APK"
+            printf '%s' "$KEYSTORE_BASE64" \
+              | tr -d '[:space:]' \
+              | base64 --decode > "$KS_FILE"
+            KS_ALIAS="$KEY_ALIAS"
           else
+            echo "::warning::KEYSTORE_BASE64 not set; using temporary key"
             KS_FILE="$RUNNER_TEMP/ci-debug.jks"
+            KS_ALIAS="androiddebugkey"
+            export KEYSTORE_PASSWORD="android"
+            export KEY_PASSWORD="android"
             keytool -genkeypair -v \
               -keystore "$KS_FILE" \
-              -storepass android \
-              -alias androiddebugkey \
-              -keypass android \
+              -storepass:env KEYSTORE_PASSWORD \
+              -keypass:env KEY_PASSWORD \
+              -alias "$KS_ALIAS" \
               -keyalg RSA \
               -keysize 2048 \
               -validity 10000 \
               -dname "CN=Android Debug,O=Android,C=US"
-            "$BT_DIR/apksigner" sign \
-              --ks "$KS_FILE" \
-              --ks-pass pass:android \
-              --ks-key-alias androiddebugkey \
-              --key-pass pass:android \
-              --out "$SIGNED_APK" \
-              "$ALIGNED_APK"
           fi
 
+          RAW_APK="$(ls app/build/outputs/apk/foss/release/*.apk \
+            | head -n 1)"
+          ALIGNED_APK="$RUNNER_TEMP/aligned.apk"
+          SIGNED_APK="dist/foss/all-year-calendar-foss-${LABEL}.apk"
+
+          "$BT_DIR/zipalign" -p -f 4 "$RAW_APK" "$ALIGNED_APK"
+          "$BT_DIR/apksigner" sign \
+            --ks "$KS_FILE" \
+            --ks-pass env:KEYSTORE_PASSWORD \
+            --ks-key-alias "$KS_ALIAS" \
+            --key-pass env:KEY_PASSWORD \
+            --out "$SIGNED_APK" \
+            "$ALIGNED_APK"
           "$BT_DIR/apksigner" verify "$SIGNED_APK"
+
+          RAW_AAB="$(ls app/build/outputs/bundle/playRelease/*.aab \
+            | head -n 1)"
+          SIGNED_AAB="dist/play/all-year-calendar-play-${LABEL}.aab"
+          cp "$RAW_AAB" "$SIGNED_AAB"
+
+          jarsigner \
+            -keystore "$KS_FILE" \
+            -storepass:env KEYSTORE_PASSWORD \
+            -keypass:env KEY_PASSWORD \
+            -sigalg SHA256withRSA \
+            -digestalg SHA-256 \
+            "$SIGNED_AAB" \
+            "$KS_ALIAS"
+          jarsigner -verify "$SIGNED_AAB"
 
       - name: Upload FOSS APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: all-year-calendar-foss-apk
-          path: dist/*.apk
+          path: dist/foss/*.apk
+
+      - name: Upload Play Store AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: all-year-calendar-play-aab
+          path: dist/play/*.aab
 
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/*.apk
+          files: dist/foss/*.apk
           generate_release_notes: true
